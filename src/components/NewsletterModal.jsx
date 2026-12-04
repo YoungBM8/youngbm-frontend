@@ -1,17 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { CircleCheck } from "lucide-react";
 
 import "../styles/newsletterModal.css";
 
 export default function NewsletterModal({ isOpen, onClose }) {
     const [email, setEmail] = useState("");
     const [consentGiven, setConsentGiven] = useState(false);
-    const [status, setStatus] = useState("");
+    // { type: "success" | "error", message } or null
+    const [status, setStatus] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const autoCloseTimer = useRef(null);
-
-    // A pending auto-close must not fire after the popup was closed and
-    // reopened, or after the page has moved on.
-    useEffect(() => () => clearTimeout(autoCloseTimer.current), []);
 
     if (!isOpen) {
         return null;
@@ -21,7 +18,7 @@ export default function NewsletterModal({ isOpen, onClose }) {
         event.preventDefault();
 
         setIsSubmitting(true);
-        setStatus("");
+        setStatus(null);
 
         try {
             const response = await fetch(
@@ -45,33 +42,29 @@ export default function NewsletterModal({ isOpen, onClose }) {
                 throw new Error("Could not complete the subscription.");
             }
 
-            setStatus(
-                "Almost done — check your inbox to confirm your subscription."
-            );
+            setStatus({
+                type: "success",
+                message:
+                    "Almost done — check your inbox to confirm your subscription."
+            });
+            // The message stays until the visitor closes the popup.
             setEmail("");
             setConsentGiven(false);
-
-            clearTimeout(autoCloseTimer.current);
-            autoCloseTimer.current = setTimeout(() => {
-                autoCloseTimer.current = null;
-                setStatus("");
-                onClose();
-            }, 4000);
         } catch (error) {
             console.error(error);
 
-            setStatus(
-                "Sorry, something went wrong. Please try again in a moment."
-            );
+            setStatus({
+                type: "error",
+                message:
+                    "Sorry, something went wrong. Please try again in a moment."
+            });
         } finally {
             setIsSubmitting(false);
         }
     }
 
     function handleClose() {
-        clearTimeout(autoCloseTimer.current);
-        autoCloseTimer.current = null;
-        setStatus("");
+        setStatus(null);
         onClose();
     }
 
@@ -130,8 +123,14 @@ export default function NewsletterModal({ isOpen, onClose }) {
                     </label>
 
                     {status && (
-                        <p className="newsletter-status">
-                            {status}
+                        <p
+                            className={`newsletter-status newsletter-status--${status.type}`}
+                            role="status"
+                        >
+                            {status.type === "success" && (
+                                <CircleCheck size={22} aria-hidden="true" />
+                            )}
+                            {status.message}
                         </p>
                     )}
 

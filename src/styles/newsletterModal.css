@@ -38,14 +38,26 @@
     border:none;
     border-radius:50%;
 
-    background:#ecf8ef;
-    color:#ffffff;
+    background:#e1eee7;
+    color:#111827;
 
-    font-size:32px;
-    font-weight:200;
+    font-size:30px;
+    font-weight:400;
     line-height:1;
 
     cursor:pointer;
+
+    transition:.2s ease;
+}
+
+.newsletter-close:hover{
+    background:#338c82;
+    color:#ffffff;
+}
+
+.newsletter-close:focus-visible{
+    outline:2px solid #338c82;
+    outline-offset:2px;
 }
 
 .newsletter-modal h2{
@@ -157,6 +169,44 @@
     margin:18px 0 0 !important;
     font-size:14px !important;
     line-height:1.45 !important;
+}
+
+/* Confirmation-sent message: a solid brand-green box with bold display text.
+   #2a7a71 is a shade darker than the brand green (#338c82) so white text
+   meets WCAG AA contrast at this size. */
+.newsletter-modal .newsletter-status--success{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:16px 18px;
+
+    background:#2a7a71;
+    color:#ffffff;
+
+    font-family:"Plus Jakarta Sans","Avenir LT Std","Avenir Next",Avenir,"Helvetica Neue",sans-serif;
+    font-size:17px !important;
+    font-weight:700;
+    letter-spacing:.01em;
+    line-height:1.4 !important;
+
+    animation:newsletterStatusIn .25s ease;
+}
+
+.newsletter-status--success svg{
+    flex-shrink:0;
+}
+
+@keyframes newsletterStatusIn{
+    from{
+        opacity:0;
+        transform:translateY(6px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 .newsletter-modal form button:disabled{
