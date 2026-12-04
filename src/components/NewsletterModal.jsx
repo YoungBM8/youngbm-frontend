@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import "../styles/newsletterModal.css";
 
@@ -7,6 +7,11 @@ export default function NewsletterModal({ isOpen, onClose }) {
     const [consentGiven, setConsentGiven] = useState(false);
     const [status, setStatus] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const autoCloseTimer = useRef(null);
+
+    // A pending auto-close must not fire after the popup was closed and
+    // reopened, or after the page has moved on.
+    useEffect(() => () => clearTimeout(autoCloseTimer.current), []);
 
     if (!isOpen) {
         return null;
@@ -40,19 +45,23 @@ export default function NewsletterModal({ isOpen, onClose }) {
                 throw new Error("Could not complete the subscription.");
             }
 
-            setStatus("You have subscribed successfully.");
+            setStatus(
+                "Almost done — check your inbox to confirm your subscription."
+            );
             setEmail("");
             setConsentGiven(false);
 
-            setTimeout(() => {
+            clearTimeout(autoCloseTimer.current);
+            autoCloseTimer.current = setTimeout(() => {
+                autoCloseTimer.current = null;
                 setStatus("");
                 onClose();
-            }, 1500);
+            }, 4000);
         } catch (error) {
             console.error(error);
 
             setStatus(
-                "Something went wrong. Please make sure the backend is running."
+                "Sorry, something went wrong. Please try again in a moment."
             );
         } finally {
             setIsSubmitting(false);
@@ -60,6 +69,8 @@ export default function NewsletterModal({ isOpen, onClose }) {
     }
 
     function handleClose() {
+        clearTimeout(autoCloseTimer.current);
+        autoCloseTimer.current = null;
         setStatus("");
         onClose();
     }
