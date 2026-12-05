@@ -44,12 +44,14 @@ const timeline = [
     {
         image: malta2024,
         title: "Malta 2024 (Mol)",
-        text: "The inaugural Young BMol congress - focused on students in molecular biosciences - was held in Malta in November 2024, organized by former organizers of past editions. It brought together 42 participants from 15 countries for six days of scientific and social activities amidst the beauty of the Maltese islands."
+        text: "The inaugural Young BMol congress - focused on students in molecular biosciences - was held in Malta in November 2024, organized by former organizers of past editions. It brought together 42 participants from 15 countries for six days of scientific and social activities amidst the beauty of the Maltese islands.",
+        abstractBook: "/abstract-books/young-bmol-malta-2024-abstract-book.pdf"
     },
     {
         image: thessaloniki2025,
         title: "Thessaloniki 2025 (Mol)",
-        text: "In the autumn of 2025, Thessaloniki welcomed the next edition of the congress. From September 29th to October 4th, 58 participants from 16 countries came together for six days of scientific exchange and cultural discovery in Greece's historic coastal city."
+        text: "In the autumn of 2025, Thessaloniki welcomed the next edition of the congress. From September 29th to October 4th, 58 participants from 16 countries came together for six days of scientific exchange and cultural discovery in Greece's historic coastal city.",
+        abstractBook: "/abstract-books/young-bmol-thessaloniki-2025-abstract-book.pdf"
     },
     {
         image: gdansk2026,
@@ -185,6 +187,16 @@ export default function HistoryOfYoungBMContent() {
                             <div className="timeline-card-text">
                                 <h3>{item.title}</h3>
                                 <p>{item.text}</p>
+                                {item.abstractBook && (
+                                    <a
+                                        className="timeline-card-link"
+                                        href={item.abstractBook}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Abstract booklet (PDF)
+                                    </a>
+                                )}
                             </div>
                         </article>
                     ))}
