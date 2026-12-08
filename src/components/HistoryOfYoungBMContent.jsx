@@ -29,7 +29,8 @@ const timeline = [
     {
         image: madrid2019,
         title: "Madrid 2019",
-        text: "Despite a challenging start to the organizational process, the third edition successfully took place in Madrid. Over eight days at the end of July, 63 participants from 12 countries presented their projects, engaged in discussions on current issues in society and science, and enjoyed the city's vibrant gastronomy and lively atmosphere."
+        text: "Despite a challenging start to the organizational process, the third edition successfully took place in Madrid. Over eight days at the end of July, 63 participants from 12 countries presented their projects, engaged in discussions on current issues in society and science, and enjoyed the city's vibrant gastronomy and lively atmosphere.",
+        abstractBook: "/abstract-books/young-bm-madrid-2019-abstract-book.pdf"
     },
     {
         image: belgrade2022,
