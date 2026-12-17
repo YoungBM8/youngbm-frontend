@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CircleCheck } from "lucide-react";
 
 import { useSite } from "../context/useSite";
 
@@ -9,7 +10,8 @@ export default function NewsletterModal({ isOpen, onClose }) {
 
     const [email, setEmail] = useState("");
     const [consentGiven, setConsentGiven] = useState(false);
-    const [status, setStatus] = useState("");
+    // { type: "success" | "error", message } or null
+    const [status, setStatus] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     if (!isOpen) {
@@ -20,7 +22,7 @@ export default function NewsletterModal({ isOpen, onClose }) {
         event.preventDefault();
 
         setIsSubmitting(true);
-        setStatus("");
+        setStatus(null);
 
         try {
             const response = await fetch(
@@ -44,27 +46,29 @@ export default function NewsletterModal({ isOpen, onClose }) {
                 throw new Error("Could not complete the subscription.");
             }
 
-            setStatus("You have subscribed successfully.");
+            setStatus({
+                type: "success",
+                message:
+                    "Almost done — check your inbox to confirm your subscription."
+            });
+            // The message stays until the visitor closes the popup.
             setEmail("");
             setConsentGiven(false);
-
-            setTimeout(() => {
-                setStatus("");
-                onClose();
-            }, 1500);
         } catch (error) {
             console.error(error);
 
-            setStatus(
-                "Something went wrong. Please make sure the backend is running."
-            );
+            setStatus({
+                type: "error",
+                message:
+                    "Sorry, something went wrong. Please try again in a moment."
+            });
         } finally {
             setIsSubmitting(false);
         }
     }
 
     function handleClose() {
-        setStatus("");
+        setStatus(null);
         onClose();
     }
 
@@ -120,8 +124,14 @@ export default function NewsletterModal({ isOpen, onClose }) {
                     </label>
 
                     {status && (
-                        <p className="newsletter-status">
-                            {status}
+                        <p
+                            className={`newsletter-status newsletter-status--${status.type}`}
+                            role="status"
+                        >
+                            {status.type === "success" && (
+                                <CircleCheck size={22} aria-hidden="true" />
+                            )}
+                            {status.message}
                         </p>
                     )}
 

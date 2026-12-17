@@ -228,6 +228,9 @@
     /* grows with the text instead of cutting it off */
     min-height:405px;
     flex:1;
+    /* column layout lets the booklet button sit at the bottom of the card */
+    display:flex;
+    flex-direction:column;
     background:#d1e5e1;
     color:#03443d;
     padding:34px 26px 28px;
@@ -256,6 +259,33 @@
     line-height:1.55;
     font-weight:300;
     color:#03443d;
+}
+
+.timeline-card-link{
+    display:flex;
+    width:fit-content;
+    align-items:center;
+    justify-content:center;
+    /* auto top margin pushes it to the card bottom so buttons in a row line up */
+    margin:auto auto 0;
+    padding:8px 18px;
+    background:#2f7f74;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-family:"Brandon Grotesque","Avenir LT Std","Avenir","Helvetica Neue",sans-serif;
+    font-size:15px;
+    font-weight:500;
+    transition:.25s;
+}
+
+/* keeps a gap above the button when the text fills the whole card */
+.timeline-card-text p:not(:last-child){
+    margin-bottom:24px;
+}
+
+.timeline-card-link:hover{
+    background:#03443d;
 }
 
 .timeline-card:nth-child(9){
