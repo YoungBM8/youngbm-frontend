@@ -25,6 +25,16 @@ export default function TimelineBlock({ section }) {
                             <div className="timeline-card-text">
                                 <h3>{card.title}</h3>
                                 <p>{card.text}</p>
+                                {card.abstract_book && (
+                                    <a
+                                        className="timeline-card-link"
+                                        href={card.abstract_book}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Abstract booklet (PDF)
+                                    </a>
+                                )}
                             </div>
                         </article>
                     ))}
