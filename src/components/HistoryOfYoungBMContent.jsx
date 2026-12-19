@@ -62,7 +62,8 @@ const timeline = [
     {
         image: lisbon2026,
         title: "Lisbon 2026 (Mol)",
-        text: "In November 2026, Young BM Congress celebrated its 10th edition in Lisbon, Portugal. From 16-21st November 110 participants from 16 different countries have gathered to enjoy scientific program and cultural exchange at the same time. Combining these core parts of event with the rich culture and history of Lisbon truly made the 10th edition of our congresses special, both to organizers and participants."
+        text: "In November 2026, Young BM Congress celebrated its 10th edition in Lisbon, Portugal. From 16-21st November 110 participants from 16 different countries have gathered to enjoy scientific program and cultural exchange at the same time. Combining these core parts of event with the rich culture and history of Lisbon truly made the 10th edition of our congresses special, both to organizers and participants.",
+        abstractBook: "/abstract-books/young-bmol-lisbon-2026-abstract-book.pdf"
     },
     {
         image: tirana2027,
